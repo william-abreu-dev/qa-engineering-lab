@@ -11,12 +11,13 @@
                     "test:smoke":  "node --test tests/smoke/baseline.test.mjs",
                     "test:api:contract":  "node --test tests/smoke/contract.test.mjs",
                     "test:api:supertest":  "npx tsx --test tests/api/orders.contract.test.ts",
-                    "test:api:newman":  "npx newman run tests/api/postman/pulsecommerce.postman_collection.json --env-var baseUrl=http://127.0.0.1:4101",
                     "test:bdd":  "npx tsx tests/bdd/run-bdd.ts",
                     "test:pw:web":  "npx playwright test --project=desktop-chromium",
                     "test:pw:mobile":  "npx playwright test --project=mobile-pixel",
                     "test:cypress":  "npx cypress run --spec tests/cypress/e2e/sandbox.cy.ts",
-                    "build:pages":  "node scripts/build-pages-portal.mjs"
+                    "build:pages":  "node scripts/build-pages-portal.mjs",
+                    "test:api:newman":  "node tests/api/postman/run-collection.mjs tests/api/postman/pulsecommerce.postman_collection.json --env-var baseUrl=http://127.0.0.1:4101",
+                    "test:api:postman":  "node tests/api/postman/run-collection.mjs tests/api/postman/pulsecommerce.postman_collection.json --env-var baseUrl=http://127.0.0.1:4101"
                 },
     "engines":  {
                     "node":  "\u003e=18.18.0"
@@ -26,7 +27,6 @@
                             "@types/node":  "^26.6.12",
                             "@types/supertest":  "^7.2.1",
                             "cypress":  "^16.5.1",
-                            "newman":  "^6.2.3",
                             "supertest":  "^7.3.2",
                             "tsx":  "^4.23.15",
                             "typescript":  "^7.0.2",

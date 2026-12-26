@@ -61,7 +61,7 @@ jobs:
       - name: 3. API Supertest + Zod Schema Validation
         run: npm run test:api:supertest
 
-      - name: 4. Postman Collection via Newman
+      - name: 4. Postman Collection (Zero-Dep Native Runner)
         run: npm run test:api:newman
 
       - name: 5. BDD / Gherkin Acceptance Scenarios
